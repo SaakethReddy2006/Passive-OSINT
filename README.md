@@ -9,8 +9,6 @@
 
 By correlating Certificate Transparency (CT) logs, public DNS resolution, RDAP ASN allocations, Shodan InternetDB, Censys Global Data, NIST NVD API v2.0, and the CISA Known Exploited Vulnerabilities (KEV) catalog, the platform builds an end-to-end risk posture baseline and interactive Streamlit SOC dashboard **without sending a single active probe or packet to target infrastructure**.
 
-> **Dataset Notice:** Per repository policy, raw collected CSVs, JSON lookup caches, and generated target artifacts under `data/` are excluded via `.gitignore` (code, methodology, and quantitative report findings only). Running the pipeline locally regenerates the full dataset and powers the Streamlit dashboard.
-
 ---
 
 ## 🎬 Dashboard Walkthrough Video
