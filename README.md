@@ -13,10 +13,10 @@ By correlating Certificate Transparency (CT) logs, public DNS resolution, RDAP A
 
 ## 🎬 Dashboard Walkthrough Video
 
-A sample walkthrough demonstrating the Streamlit SOC dashboard (`04_dashboard.py`)—including global filters, sub-sector & ownership analytics, single-domain CVE inspection, ICS/SCADA hygiene checks, and PDF/Word/Excel exports—is included in this repository:
+A sample walkthrough demonstrating the Streamlit SOC dashboard (`04_dashboard.py`)—including global filters, sub-sector & ownership analytics, single-domain CVE inspection, ICS/SCADA hygiene checks, and PDF/Word/Excel exports—is available to stream or download:
 
-- **View on GitHub:** [DEMO_VIDEO.mp4](DEMO_VIDEO.mp4)
-- **Direct Stream / Download (Raw MP4):** [Download DEMO_VIDEO.mp4](https://github.com/SaakethReddy2006/Passive-OSINT/raw/main/DEMO_VIDEO.mp4)
+- **Watch Online (GitHub Pages Player):** [Stream Dashboard Demo Video](https://saakethreddy2006.github.io/Passive-OSINT/demo.html)
+- **Download MP4 Directly:** [Download DEMO_VIDEO.mp4 (35.4 MB)](https://github.com/SaakethReddy2006/Passive-OSINT/raw/main/DEMO_VIDEO.mp4)
 
 ---
 
@@ -196,6 +196,7 @@ Passive-OSINT/
 ├── 05_generate_report_stats.py   # Step 6: Quantitative Markdown summary generator
 ├── 04_dashboard.py               # Step 7: Streamlit SOC dashboard & PDF/DOCX/XLSX/CSV export
 ├── .streamlit/config.toml        # Dark SOC theme configuration
+├── demo.html                     # GitHub Pages HTML5 video player for the demo
 ├── DEMO_VIDEO.mp4                # Sample walkthrough of the Streamlit SOC dashboard
 ├── ARCHITECTURE.md               # Pipeline diagram & design principles
 ├── .env.example                  # Optional API token template (CENSYS_PAT, NVD_API_KEY)

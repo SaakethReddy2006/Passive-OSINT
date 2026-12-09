@@ -25,6 +25,7 @@ data/
 *.docx
 *.xlsx
 *.html
+!demo.html
 
 # Virtual Environments
 venv/

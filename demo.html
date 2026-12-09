@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passive-OSINT — Dashboard Walkthrough Demo</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+    }
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+    video {
+      width: 100%;
+      max-height: 75vh;
+      border-radius: 8px;
+      background: #000000;
+      display: block;
+    }
+    .highlights {
+      margin-top: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .highlights strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Passive-OSINT — Streamlit SOC Dashboard Walkthrough</h1>
+        <p class="subtitle">Indian Energy &amp; Power Sector External Attack Surface Intelligence Platform (2024–2026 CVEs)</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/SaakethReddy2006/Passive-OSINT">View GitHub Repo</a>
+        <a class="btn" href="DEMO_VIDEO.mp4" download>Download MP4 (35.4 MB)</a>
+      </div>
+    </header>
+
+    <div class="player-card">
+      <video controls preload="metadata" playsinline>
+        <source src="DEMO_VIDEO.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video playback.
+        <a href="DEMO_VIDEO.mp4">Download DEMO_VIDEO.mp4</a>.
+      </video>
+    </div>
+
+    <div class="highlights">
+      <strong>Walkthrough Coverage:</strong> Global sector/ownership/risk filtering, Overview &amp; Charts (CVE severity by sub-sector &amp; ownership posture), Domain &amp; Risk Explorer with single-domain CVE inspection, Network/Cloud/ICS-SCADA port hygiene checks, CISA KEV catalog review, and native PDF/Word/Excel/CSV report generation.
+    </div>
+  </div>
+</body>
+</html>
