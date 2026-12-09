@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & API Secret Keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Streamlit Secrets & Local Logs
+.streamlit/secrets.toml
+*.log
+
+# Collected OSINT Datasets, Caches & Generated Artifacts (code & methodology only)
+data/
+*.csv
+*.json
+!**/package.json
+
+# Generated Output Reports
+*.pdf
+*.docx
+*.xlsx
+*.html
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
