@@ -18,22 +18,134 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+    /* Subtle SOC ambient background */
+    .stApp {
+        background:
+            radial-gradient(1200px 500px at 15% -10%, rgba(56, 189, 248, 0.10), transparent 60%),
+            radial-gradient(900px 450px at 90% 0%, rgba(16, 185, 129, 0.07), transparent 55%),
+            #090D16;
+    }
     .block-container {
-        padding-top: 1.75rem !important;
-        padding-bottom: 1.5rem !important;
+        padding-top: 4.25rem !important;
+        padding-bottom: 1.75rem !important;
+        max-width: 1440px;
+    }
+    /* Make top Streamlit header blend smoothly instead of hard dark bar */
+    [data-testid="stHeader"] {
+        background: transparent !important;
     }
     h1 {
-        font-size: 1.95rem !important;
+        font-size: 2.05rem !important;
+        font-weight: 700 !important;
         margin-bottom: 0.15rem !important;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
+        color: #F8FAFC !important;
     }
     h4 {
-        font-size: 1.05rem !important;
+        font-size: 1.02rem !important;
         font-weight: 600 !important;
-        margin-bottom: 0.5rem !important;
+        margin-bottom: 0.65rem !important;
+        color: #E2E8F0 !important;
+        letter-spacing: -0.01em;
     }
+    /* Sidebar refinement */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0D1424 0%, #090D16 100%) !important;
+        border-right: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    /* Elevated bordered cards */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: rgba(15, 23, 42, 0.68) !important;
+        border: 1px solid rgba(148, 163, 184, 0.14) !important;
+        border-radius: 12px !important;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    [data-testid="stVerticalBlockBorderWrapper"]:hover {
+        border-color: rgba(56, 189, 248, 0.30) !important;
+    }
+    /* Crisp KPI metric typography */
+    [data-testid="stMetric"] {
+        padding: 0.25rem 0.15rem;
+    }
+    [data-testid="stMetricLabel"] {
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #94A3B8 !important;
+    }
+    [data-testid="stMetricValue"] {
+        font-size: 1.75rem !important;
+        font-weight: 700 !important;
+        color: #F8FAFC !important;
+        font-variant-numeric: tabular-nums;
+    }
+    [data-testid="stMetricDelta"] {
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+    }
+    /* Sleek Tab bar */
+    button[data-baseweb="tab"] {
+        font-weight: 600 !important;
+        font-size: 0.90rem !important;
+        padding: 0.65rem 1.05rem !important;
+        color: #94A3B8 !important;
+        border-radius: 8px 8px 0 0 !important;
+        transition: color 0.15s ease, background 0.15s ease;
+    }
+    button[data-baseweb="tab"]:hover {
+        color: #E2E8F0 !important;
+        background: rgba(56, 189, 248, 0.06) !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #38BDF8 !important;
+        background: rgba(56, 189, 248, 0.08) !important;
+    }
+    /* Header status pills */
+    .soc-pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0.45rem;
+    }
+    .soc-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.73rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border: 1px solid rgba(56, 189, 248, 0.30);
+        background: rgba(56, 189, 248, 0.10);
+        color: #38BDF8;
+    }
+    .soc-pill.green {
+        border-color: rgba(16, 185, 129, 0.35);
+        background: rgba(16, 185, 129, 0.10);
+        color: #34D399;
+    }
+    .soc-pill.amber {
+        border-color: rgba(245, 158, 11, 0.35);
+        background: rgba(245, 158, 11, 0.10);
+        color: #FBBF24;
+    }
+    /* Subtle scrollbar for tables */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090D16; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
 </style>
 """, unsafe_allow_html=True)
+
+CHART_LAYOUT_DEFAULTS = dict(
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(color="#CBD5E1", size=12),
+    hoverlabel=dict(bgcolor="#0F172A", bordercolor="#334155", font=dict(color="#F8FAFC")),
+)
 
 DATA_FILE = os.path.join("data", "correlated_attack_surface.csv")
 CVE_FILE = os.path.join("data", "cve_details.csv")
@@ -306,11 +418,18 @@ org_summary = (
 # ------------------------------------------------------------------------------
 # HEADER & TOP KPI ROW
 # ------------------------------------------------------------------------------
+st.markdown("""
+<div class="soc-pill-row">
+    <span class="soc-pill green">● 100% Passive OSINT</span>
+    <span class="soc-pill">2024–2026 CVE Scope</span>
+    <span class="soc-pill amber">Indian Energy & Power Sector</span>
+</div>
+""", unsafe_allow_html=True)
 st.title("Indian Energy & Power Sector — Attack Surface Dashboard")
 st.caption("Passive OSINT correlation of domains, public IPs, hosting ASNs, network services, and 2024–2026 CVEs.")
 
 k1, k2, k3, k4, k5 = st.columns(5, border=True)
-k1.metric("Organizations", filtered["org_name"].nunique())
+k1.metric("Organizations", filtered["org_name"].nunique(), help="Organizations matching active filters")
 k2.metric("Active Subdomains", f"{filtered['subdomain'].nunique():,}")
 k3.metric("Unique Public IPs", f"{filtered['ip_address'].nunique():,}")
 k4.metric("Critical CVEs (9.0+)", int(filtered["critical_cves"].sum()))
@@ -360,9 +479,12 @@ with tab_overview:
             labels={"sub_sector": "", "Count": "CVE Instances"}
         )
         fig_sev.update_layout(
+            **CHART_LAYOUT_DEFAULTS,
             margin=dict(l=10, r=10, t=35, b=10),
             height=340,
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title="")
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title=""),
+            xaxis=dict(gridcolor="rgba(148,163,184,0.12)", zeroline=False),
+            yaxis=dict(gridcolor="rgba(0,0,0,0)")
         )
         st.plotly_chart(fig_sev, width="stretch")
 
@@ -388,9 +510,12 @@ with tab_overview:
             labels={"ownership": "", "Count": "Count"}
         )
         fig_own.update_layout(
+            **CHART_LAYOUT_DEFAULTS,
             margin=dict(l=10, r=10, t=35, b=10),
             height=340,
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title="")
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title=""),
+            yaxis=dict(gridcolor="rgba(148,163,184,0.12)", zeroline=False),
+            xaxis=dict(gridcolor="rgba(0,0,0,0)")
         )
         st.plotly_chart(fig_own, width="stretch")
 
@@ -533,9 +658,19 @@ with tab_network:
             x="Mappings",
             orientation="h",
             text="Mappings",
+            color="Mappings",
+            color_continuous_scale=["#0EA5E9", "#2DD4BF"],
             labels={"Port": "", "Mappings": "Host Mappings"}
         )
-        fig_ports.update_layout(margin=dict(l=10, r=10, t=20, b=10), height=350)
+        fig_ports.update_traces(textposition="outside", cliponaxis=False)
+        fig_ports.update_layout(
+            **CHART_LAYOUT_DEFAULTS,
+            coloraxis_showscale=False,
+            margin=dict(l=10, r=36, t=20, b=10),
+            height=350,
+            xaxis=dict(gridcolor="rgba(148,163,184,0.12)", zeroline=False),
+            yaxis=dict(gridcolor="rgba(0,0,0,0)")
+        )
         st.plotly_chart(fig_ports, width="stretch")
 
     with n2:
@@ -548,25 +683,44 @@ with tab_network:
         )
         top_asns.columns = ["ASN", "Unique_IPs"]
         top_asns["ASN"] = top_asns["ASN"].str.slice(0, 35)
-        fig_asn = px.pie(top_asns, names="ASN", values="Unique_IPs", hole=0.45)
-        fig_asn.update_layout(margin=dict(l=10, r=10, t=20, b=10), height=350)
+        fig_asn = px.pie(
+            top_asns,
+            names="ASN",
+            values="Unique_IPs",
+            hole=0.52,
+            color_discrete_sequence=["#38BDF8", "#0EA5E9", "#14B8A6", "#10B981", "#6366F1", "#8B5CF6", "#F59E0B", "#64748B"]
+        )
+        fig_asn.update_traces(textposition="inside", textinfo="percent", marker=dict(line=dict(color="#0F172A", width=2)))
+        fig_asn.update_layout(
+            **CHART_LAYOUT_DEFAULTS,
+            margin=dict(l=10, r=10, t=20, b=10),
+            height=350,
+            legend=dict(font=dict(size=11))
+        )
         st.plotly_chart(fig_asn, width="stretch")
 
     with st.container(border=True):
         st.markdown("#### ICS / SCADA & Legacy Protocol Exposure Check")
         port_counts = ports_series.value_counts().to_dict() if not ports_series.empty else {}
 
-        p_cols = st.columns(6, border=True)
         watchlist = [
-            ("Port 502", "Modbus (ICS)", port_counts.get("502", 0)),
-            ("Port 20000", "DNP3 (SCADA)", port_counts.get("20000", 0)),
-            ("Port 2404", "IEC-104 (Grid)", port_counts.get("2404", 0)),
-            ("Port 21", "FTP (Cleartext)", port_counts.get("21", 0)),
-            ("Port 445", "SMB (File Share)", port_counts.get("445", 0)),
-            ("Port 3389", "RDP (Remote)", port_counts.get("3389", 0)),
+            ("Port 502", "Modbus (ICS)", port_counts.get("502", 0), "ICS / SCADA"),
+            ("Port 20000", "DNP3 (SCADA)", port_counts.get("20000", 0), "ICS / SCADA"),
+            ("Port 2404", "IEC-104 (Grid)", port_counts.get("2404", 0), "Grid Control"),
+            ("Port 21", "FTP (Cleartext)", port_counts.get("21", 0), "Legacy Unencrypted"),
+            ("Port 445", "SMB (File Share)", port_counts.get("445", 0), "File Sharing"),
+            ("Port 3389", "RDP (Remote)", port_counts.get("3389", 0), "Remote Access"),
         ]
-        for col, (p_label, p_desc, count) in zip(p_cols, watchlist):
-            col.metric(label=f"{p_label} • {p_desc}", value=f"{count} hosts")
+        for row_start in (0, 3):
+            p_cols = st.columns(3, border=True)
+            for col, (p_label, p_desc, count, tag) in zip(p_cols, watchlist[row_start:row_start + 3]):
+                status_text = f"{tag} • Exposed" if count > 0 else f"{tag} • Clear"
+                col.metric(
+                    label=f"{p_label} • {p_desc}",
+                    value=f"{count} hosts",
+                    delta=status_text,
+                    delta_color="inverse" if count > 0 else "normal"
+                )
 
 # ==============================================================================
 # SECTION 4: VULNERABILITIES & CISA KEV
@@ -586,9 +740,19 @@ with tab_vulns:
                 x="CVEs",
                 orientation="h",
                 text="CVEs",
+                color="CVEs",
+                color_continuous_scale=["#F59E0B", "#EF4444"],
                 labels={"CWE": "", "CVEs": "Unique CVEs"}
             )
-            fig_cwe.update_layout(margin=dict(l=10, r=10, t=20, b=10), height=350)
+            fig_cwe.update_traces(textposition="outside", cliponaxis=False)
+            fig_cwe.update_layout(
+                **CHART_LAYOUT_DEFAULTS,
+                coloraxis_showscale=False,
+                margin=dict(l=10, r=30, t=20, b=10),
+                height=350,
+                xaxis=dict(gridcolor="rgba(148,163,184,0.12)", zeroline=False),
+                yaxis=dict(gridcolor="rgba(0,0,0,0)")
+            )
             st.plotly_chart(fig_cwe, width="stretch")
 
         with v2:
